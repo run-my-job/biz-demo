@@ -8,7 +8,7 @@ permissions:
 
 jobs:
   compliant:
-    runs-on: ubuntu-latest
+    runs-on: puzl-ubuntu-latest
     steps:
       - uses: actions/checkout@v4
 
@@ -20,7 +20,7 @@ jobs:
 
   resolve-modules:
     name: resolve module
-    runs-on: ubuntu-latest
+    runs-on: puzl-ubuntu-latest
     outputs:
       matrix: ${{ steps.set-matrix.outputs.matrix }}
     steps:
@@ -32,7 +32,7 @@ jobs:
 
   lint:
     name: lint module
-    runs-on: ubuntu-latest
+    runs-on: puzl-ubuntu-latest
     permissions:
       pull-requests: write
     needs: resolve-modules
